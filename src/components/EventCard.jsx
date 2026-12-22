@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth.js'
 
 export default function EventCard({ event }) {
+  const { roles } = useAuth()
+  const isAdmin = roles.includes('Admin')
+
   return (
     <article className="event-card card h-100">
       <div className="event-card-art" aria-hidden="true"><span>LIVE</span></div>
@@ -12,7 +16,9 @@ export default function EventCard({ event }) {
           <span>{new Date(event.eventDate).toLocaleString()}</span>
           <strong>{Number(event.ticketPrice).toLocaleString()} EGP</strong>
         </div>
-        <Link className="btn btn-dark w-100 mt-3" to={`/events/${event.id}/seats`}>View seats</Link>
+        {isAdmin
+          ? <Link className="btn btn-outline-dark w-100 mt-3" to="/admin/events">Manage in admin</Link>
+          : <Link className="btn btn-dark w-100 mt-3" to={`/events/${event.id}/seats`}>View seats</Link>}
       </div>
     </article>
   )

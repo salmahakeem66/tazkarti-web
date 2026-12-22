@@ -20,7 +20,7 @@ export default function App() {
         <Route index element={<CatalogPage />} />
         <Route path="login" element={<AuthPage mode="login" />} />
         <Route path="register" element={<AuthPage mode="register" />} />
-        <Route element={<RequireAuth roles={['Client']} />}>
+        <Route element={<RequireAuth roles={['Client']} denyRoles={['Admin']} denyRedirect="/admin" />}>
           <Route path="events/:eventId/seats" element={<EventBookingPage />} />
           <Route path="events/:eventId/checkout" element={<CheckoutPage />} />
           <Route path="bookings" element={<MyBookingsPage />} />
